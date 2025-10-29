@@ -33,11 +33,13 @@ public partial class TimerPage : ContentPage
         DataStore.SharedMinute2 = Minutes2.Text;
         DataStore.SharedSecond1 = Seconds1.Text;
         DataStore.SharedSecond2 = Seconds2.Text;
-
-        if(Convert.ToInt32(Seconds2.Text) > 0 || Convert.ToInt32(Seconds2.Text) > 0 ||
+        // Bug fix: the original condition checked Seconds2 twice which caused values like "10" seconds
+        if (Convert.ToInt32(Seconds1.Text) > 0 || Convert.ToInt32(Seconds2.Text) > 0 ||
             Convert.ToInt32(Minutes2.Text) > 0 || Convert.ToInt32(Minutes1.Text) > 0 ||
             Convert.ToInt32(Hours2.Text) > 0 || Convert.ToInt32(Hours1.Text) > 0)
-        await Navigation.PushAsync(new SetedTimerPage());
+        {
+            await Navigation.PushAsync(new SetedTimerPage());
+        }
 	}
 
 	async void UpHours1(object sender, EventArgs args)
